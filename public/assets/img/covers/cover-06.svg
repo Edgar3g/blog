@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F9FAFB"/>
+  <rect x="120" y="64" width="560" height="372" rx="14" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="2"/>
+  <line x1="120" y1="116" x2="680" y2="116" stroke="#EAECF0" stroke-width="2"/>
+  <circle cx="152" cy="90" r="7" fill="#D0D5DD"/>
+  <circle cx="176" cy="90" r="7" fill="#D0D5DD"/>
+  <circle cx="200" cy="90" r="7" fill="#9E77ED"/>
+  <rect x="156" y="148" width="144" height="252" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="2"/>
+  <rect x="328" y="148" width="316" height="116" rx="8" fill="#F9F5FF" stroke="#D6BBFB" stroke-width="2" stroke-dasharray="8 6"/>
+  <line x1="334" y1="154" x2="638" y2="258" stroke="#E9D7FE" stroke-width="2"/>
+  <line x1="638" y1="154" x2="334" y2="258" stroke="#E9D7FE" stroke-width="2"/>
+  <rect x="328" y="284" width="148" height="116" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="2"/>
+  <rect x="496" y="284" width="148" height="116" rx="8" fill="#F9FAFB" stroke="#EAECF0" stroke-width="2"/>
+  <rect x="176" y="172" width="104" height="12" rx="6" fill="#6941C6"/>
+  <rect x="176" y="202" width="84" height="10" rx="5" fill="#D0D5DD"/>
+  <rect x="176" y="226" width="94" height="10" rx="5" fill="#D0D5DD"/>
+</svg>
