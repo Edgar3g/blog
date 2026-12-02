@@ -209,15 +209,22 @@ $previewSrc = (!$removeAvatarChecked && $avatarUrlValue !== '' && !isset($fieldE
                 </div>
                 <div class="admin-card__body admin-form">
                     <div class="avatar-preview">
-                        <div class="avatar-preview__frame">
-                            <img
-                                id="avatar-preview-img"
-                                class="avatar-preview__img"
-                                <?= $previewSrc !== '' ? 'src="' . $this->e($previewSrc) . '"' : '' ?>
-                                alt="<?= $this->e($this->t('admin.users.avatar_preview_alt')) ?>"
-                                data-avatar-preview-img
-                                <?= $previewSrc === '' ? 'hidden' : '' ?>
-                            >
+                        <div
+                            class="avatar-preview__frame"
+                            data-avatar-preview-frame
+                            data-preview-id="avatar-preview-img"
+                            data-preview-class="avatar-preview__img"
+                            data-preview-alt="<?= $this->e($this->t('admin.users.avatar_preview_alt')) ?>"
+                        >
+                            <?php if ($previewSrc !== ''): ?>
+                                <img
+                                    id="avatar-preview-img"
+                                    class="avatar-preview__img"
+                                    src="<?= $this->e($previewSrc) ?>"
+                                    alt="<?= $this->e($this->t('admin.users.avatar_preview_alt')) ?>"
+                                    data-avatar-preview-img
+                                >
+                            <?php endif; ?>
                             <span class="avatar-preview__empty" data-avatar-preview-empty <?= $previewSrc !== '' ? 'hidden' : '' ?>>
                                 <?= $this->e($this->t('admin.users.avatar_preview_empty')) ?>
                             </span>

@@ -362,6 +362,7 @@ return [
     'admin.roles.error_slug_invalid' => 'Le slug du rôle ne peut contenir que des lettres minuscules, des chiffres et des tirets.',
     'admin.roles.error_slug_taken' => 'Ce slug de rôle est déjà utilisé.',
     'admin.roles.error_admin_protected_permissions' => 'Le rôle Administrateur doit conserver admin.access, users.manage et roles.manage.',
+    'admin.roles.error_last_admin_role' => 'Impossible de retirer admin.access ou users.manage tant que ce rôle détient le seul administrateur actif disposant de la gestion des utilisateurs.',
 
     'perm.admin.access' => 'Accéder au panneau d’administration',
     'perm.posts.create' => 'Créer de nouveaux articles',

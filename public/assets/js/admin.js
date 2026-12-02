@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAutoSlug();
   initImagePreview({
     file: '[data-cover-input]',
+    frame: '[data-cover-preview-frame]',
     img: '[data-cover-preview-img]',
     empty: '[data-cover-preview-empty]',
     url: '[data-cover-url-input]',
@@ -15,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   initImagePreview({
     file: '[data-avatar-input]',
+    frame: '[data-avatar-preview-frame]',
     img: '[data-avatar-preview-img]',
     empty: '[data-avatar-preview-empty]',
     url: '[data-avatar-url-input]',
@@ -215,12 +217,15 @@ function initAutoSlug() {
 
 function initImagePreview(selectors) {
   const fileInput = document.querySelector(selectors.file);
-  const previewImg = document.querySelector(selectors.img);
+  let previewImg = document.querySelector(selectors.img);
   const emptyEl = document.querySelector(selectors.empty);
+  const frameEl = (selectors.frame ? document.querySelector(selectors.frame) : null)
+    || (previewImg instanceof HTMLImageElement ? previewImg.parentElement : null)
+    || (emptyEl instanceof HTMLElement ? emptyEl.parentElement : null);
   const urlInput = document.querySelector(selectors.url);
   const removeCheckbox = document.querySelector(selectors.remove);
 
-  if (!(previewImg instanceof HTMLImageElement)) {
+  if (!(frameEl instanceof HTMLElement) && !(previewImg instanceof HTMLImageElement)) {
     return;
   }
 
@@ -235,16 +240,37 @@ function initImagePreview(selectors) {
   };
 
   const showPreview = (src) => {
-    previewImg.src = src;
-    previewImg.hidden = false;
+    if (!(previewImg instanceof HTMLImageElement) && frameEl instanceof HTMLElement) {
+      previewImg = document.createElement('img');
+      if (frameEl.dataset.previewId) {
+        previewImg.id = frameEl.dataset.previewId;
+      }
+      if (frameEl.dataset.previewClass) {
+        previewImg.className = frameEl.dataset.previewClass;
+      }
+      const attrMatch = typeof selectors.img === 'string'
+        ? selectors.img.match(/^\[([a-z0-9-]+)\]$/)
+        : null;
+      if (attrMatch) {
+        previewImg.setAttribute(attrMatch[1], '');
+      }
+      previewImg.alt = frameEl.dataset.previewAlt || '';
+      frameEl.prepend(previewImg);
+    }
+    if (previewImg instanceof HTMLImageElement) {
+      previewImg.src = src;
+      previewImg.hidden = false;
+    }
     if (emptyEl instanceof HTMLElement) {
       emptyEl.hidden = true;
     }
   };
 
   const clearPreview = () => {
-    previewImg.removeAttribute('src');
-    previewImg.hidden = true;
+    if (previewImg instanceof HTMLImageElement) {
+      previewImg.remove();
+      previewImg = null;
+    }
     if (emptyEl instanceof HTMLElement) {
       emptyEl.hidden = false;
     }

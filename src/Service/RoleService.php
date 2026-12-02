@@ -9,6 +9,7 @@ use App\Domain\Entity\Permission;
 use App\Domain\Entity\Role;
 use App\Repository\Contract\PermissionRepositoryInterface;
 use App\Repository\Contract\RoleRepositoryInterface;
+use App\Repository\Contract\UserRepositoryInterface;
 use PDOException;
 
 final class RoleService
@@ -18,6 +19,12 @@ final class RoleService
         'admin.access',
         'users.manage',
         'roles.manage',
+    ];
+
+    /** @var list<string> */
+    private const array ADMIN_MANAGER_PERMISSIONS = [
+        'admin.access',
+        'users.manage',
     ];
 
     /** @var array<string, list<string>> */
@@ -38,6 +45,7 @@ final class RoleService
     public function __construct(
         private readonly RoleRepositoryInterface $roles,
         private readonly PermissionRepositoryInterface $permissions,
+        private readonly UserRepositoryInterface $users,
     ) {
     }
 
@@ -217,8 +225,9 @@ final class RoleService
         }
 
         $rawPermissionIds = is_array($input['permission_ids'] ?? null) ? $input['permission_ids'] : [];
+        $scalarPermissionIds = array_filter($rawPermissionIds, 'is_scalar');
         $requestedIds = array_values(array_unique(array_filter(
-            array_map('intval', $rawPermissionIds),
+            array_map('intval', $scalarPermissionIds),
             static fn (int $id): bool => $id > 0
         )));
 
@@ -233,6 +242,22 @@ final class RoleService
                     break;
                 }
             }
+        } elseif (
+            $existing !== null
+            && $this->hasAdminManagerPermissions($existing->permissionSlugs)
+            && !$this->hasAdminManagerPermissions($validSlugs)
+        ) {
+            $activeUsersOnRole = $this->users->countForAdmin(null, $existing->id, true);
+            if ($activeUsersOnRole > 0) {
+                $remainingOther = $this->users->countActiveUsersWithAllPermissions(
+                    self::ADMIN_MANAGER_PERMISSIONS,
+                    null,
+                    $existing->id
+                );
+                if ($remainingOther === 0) {
+                    $errors['permissions'] = 'admin.roles.error_last_admin_role';
+                }
+            }
         }
 
         return [
@@ -242,5 +267,19 @@ final class RoleService
             'permission_ids' => $validIds,
             'errors' => $errors,
         ];
+    }
+
+    /**
+     * @param list<string> $permissionSlugs
+     */
+    private function hasAdminManagerPermissions(array $permissionSlugs): bool
+    {
+        foreach (self::ADMIN_MANAGER_PERMISSIONS as $requiredSlug) {
+            if (!in_array($requiredSlug, $permissionSlugs, true)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

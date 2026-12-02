@@ -21,7 +21,7 @@ $postsList = is_array($recentPosts ?? null) ? $recentPosts : [];
             <p class="admin-page-header__subtitle"><?= $this->e($this->t('admin.dashboard_subtitle')) ?></p>
         </div>
 
-        <div class="admin-page-header__actions" aria-label="<?= $this->e($this->t('admin.quick_actions')) ?>">
+        <div class="admin-page-header__actions" role="group" aria-label="<?= $this->e($this->t('admin.quick_actions')) ?>">
             <?php if ($can('posts.create')): ?>
                 <a class="btn-primary" href="/admin/posts/create"><?= $this->e($this->t('admin.new_post')) ?></a>
             <?php endif; ?>

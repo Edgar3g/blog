@@ -362,6 +362,7 @@ return [
     'admin.roles.error_slug_invalid' => 'O slug do perfil só pode conter letras minúsculas, números e hífens.',
     'admin.roles.error_slug_taken' => 'Este slug de perfil já está em utilização.',
     'admin.roles.error_admin_protected_permissions' => 'O perfil Administrador deve manter admin.access, users.manage e roles.manage.',
+    'admin.roles.error_last_admin_role' => 'Não é possível remover admin.access ou users.manage enquanto este perfil tiver o único administrador ativo com acesso à gestão de utilizadores.',
 
     'perm.admin.access' => 'Aceder ao painel de administração',
     'perm.posts.create' => 'Criar novos artigos',

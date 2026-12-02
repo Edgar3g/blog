@@ -259,7 +259,7 @@ final class PdoRoleRepository implements RoleRepositoryInterface
             $deleteStmt->execute();
 
             $cleanIds = array_values(array_unique(array_filter(
-                array_map('intval', $permissionIds),
+                array_map('intval', array_filter($permissionIds, 'is_scalar')),
                 static fn (int $value): bool => $value > 0
             )));
 

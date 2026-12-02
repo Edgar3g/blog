@@ -65,5 +65,9 @@ interface UserRepositoryInterface
     /**
      * @param list<string> $permissionSlugs
      */
-    public function countActiveUsersWithAllPermissions(array $permissionSlugs, ?int $excludeUserId = null): int;
+    public function countActiveUsersWithAllPermissions(
+        array $permissionSlugs,
+        ?int $excludeUserId = null,
+        ?int $excludeRoleId = null,
+    ): int;
 }

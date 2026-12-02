@@ -47,7 +47,7 @@ $hasFilters = ($activeFilters['q'] ?? '') !== ''
                 </div>
 
                 <label class="sr-only" for="users-filter-role"><?= $this->e($this->t('admin.table_role')) ?></label>
-                <select id="users-filter-role" class="form-select" name="role_id" aria-label="<?= $this->e($this->t('admin.table_role')) ?>">
+                <select id="users-filter-role" class="form-select" name="role_id">
                     <option value=""><?= $this->e($this->t('admin.users.all_roles')) ?></option>
                     <?php foreach ($roleList as $role): ?>
                         <?php if (!$role instanceof Role) { continue; } ?>
@@ -58,7 +58,7 @@ $hasFilters = ($activeFilters['q'] ?? '') !== ''
                 </select>
 
                 <label class="sr-only" for="users-filter-status"><?= $this->e($this->t('admin.table_status')) ?></label>
-                <select id="users-filter-status" class="form-select" name="status" aria-label="<?= $this->e($this->t('admin.table_status')) ?>">
+                <select id="users-filter-status" class="form-select" name="status">
                     <option value=""><?= $this->e($this->t('admin.users.all_statuses')) ?></option>
                     <option value="active" <?= ($activeFilters['status'] ?? '') === 'active' ? 'selected' : '' ?>>
                         <?= $this->e($this->t('status.active')) ?>

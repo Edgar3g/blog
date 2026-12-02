@@ -254,8 +254,11 @@ final class PdoUserRepository implements UserRepositoryInterface
         return (int) $stmt->fetchColumn();
     }
 
-    public function countActiveUsersWithAllPermissions(array $permissionSlugs, ?int $excludeUserId = null): int
-    {
+    public function countActiveUsersWithAllPermissions(
+        array $permissionSlugs,
+        ?int $excludeUserId = null,
+        ?int $excludeRoleId = null,
+    ): int {
         $conditions = ['u.is_active = TRUE'];
         $params = [];
 
@@ -272,6 +275,10 @@ final class PdoUserRepository implements UserRepositoryInterface
             $conditions[] = 'u.id <> :exclude_id';
         }
 
+        if ($excludeRoleId !== null) {
+            $conditions[] = 'u.role_id <> :exclude_role_id';
+        }
+
         $sql = 'SELECT COUNT(*) FROM users u WHERE ' . implode(' AND ', $conditions);
         $stmt = $this->database->connection()->prepare($sql);
 
@@ -281,6 +288,10 @@ final class PdoUserRepository implements UserRepositoryInterface
 
         if ($excludeUserId !== null) {
             $stmt->bindValue('exclude_id', $excludeUserId, PDO::PARAM_INT);
+        }
+
+        if ($excludeRoleId !== null) {
+            $stmt->bindValue('exclude_role_id', $excludeRoleId, PDO::PARAM_INT);
         }
 
         $stmt->execute();

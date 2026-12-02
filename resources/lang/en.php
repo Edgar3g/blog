@@ -362,6 +362,7 @@ return [
     'admin.roles.error_slug_invalid' => 'Role slug may only contain lowercase letters, numbers, and hyphens.',
     'admin.roles.error_slug_taken' => 'This role slug is already in use.',
     'admin.roles.error_admin_protected_permissions' => 'The Administrator role must keep admin.access, users.manage, and roles.manage.',
+    'admin.roles.error_last_admin_role' => 'Cannot remove admin.access or users.manage while this role holds the only active administrator with user-management access.',
 
     'perm.admin.access' => 'Access administration panel',
     'perm.posts.create' => 'Create new posts',

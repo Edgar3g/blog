@@ -170,7 +170,6 @@ $avatarSrc = ($user !== null && $user->avatarPath !== null) ? $user->avatarPath 
                                 data-user-menu-toggle
                                 aria-expanded="false"
                                 aria-controls="admin-user-menu"
-                                aria-haspopup="true"
                                 aria-label="<?= $this->e($this->t('admin.user_menu')) ?>"
                             >
                                 <img class="user-menu__avatar" src="<?= $this->e($avatarSrc) ?>" alt="<?= $this->e($user->name) ?>" width="32" height="32">

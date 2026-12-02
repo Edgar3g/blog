@@ -21,7 +21,7 @@ $hasOldPermissions = $oldInput !== [];
 $selectedPermissionIds = [];
 if ($hasOldPermissions) {
     $rawPermissionIds = is_array($oldInput['permission_ids'] ?? null) ? $oldInput['permission_ids'] : [];
-    $selectedPermissionIds = array_map('intval', $rawPermissionIds);
+    $selectedPermissionIds = array_map('intval', array_filter($rawPermissionIds, 'is_scalar'));
 }
 $assignedSlugs = $editingRole?->permissionSlugs ?? [];
 $isSystemRole = $editingRole?->isSystem ?? false;

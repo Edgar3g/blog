@@ -289,15 +289,22 @@ $statusChoices = $allowPublish
                     <h2 class="admin-card__title"><?= $this->e($this->t('admin.posts.section_media')) ?></h2>
                 </div>
                 <div class="admin-card__body admin-form">
-                    <div class="cover-preview">
-                        <img
-                            id="cover-preview-img"
-                            class="cover-preview__img"
-                            <?= $previewSrc !== '' ? 'src="' . $this->e($previewSrc) . '"' : '' ?>
-                            alt="<?= $this->e($this->t('admin.posts.cover_preview_alt')) ?>"
-                            data-cover-preview-img
-                            <?= $previewSrc === '' ? 'hidden' : '' ?>
-                        >
+                    <div
+                        class="cover-preview"
+                        data-cover-preview-frame
+                        data-preview-id="cover-preview-img"
+                        data-preview-class="cover-preview__img"
+                        data-preview-alt="<?= $this->e($this->t('admin.posts.cover_preview_alt')) ?>"
+                    >
+                        <?php if ($previewSrc !== ''): ?>
+                            <img
+                                id="cover-preview-img"
+                                class="cover-preview__img"
+                                src="<?= $this->e($previewSrc) ?>"
+                                alt="<?= $this->e($this->t('admin.posts.cover_preview_alt')) ?>"
+                                data-cover-preview-img
+                            >
+                        <?php endif; ?>
                         <span class="cover-preview__empty" data-cover-preview-empty <?= $previewSrc !== '' ? 'hidden' : '' ?>>
                             <?= $this->e($this->t('admin.posts.cover_preview_empty')) ?>
                         </span>
