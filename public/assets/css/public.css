@@ -1004,6 +1004,17 @@
   box-shadow: var(--shadow-focus-primary);
 }
 
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+  border-color: var(--color-error-600);
+}
+
+.form-field input[aria-invalid="true"]:focus,
+.form-field textarea[aria-invalid="true"]:focus {
+  border-color: var(--color-error-600);
+  box-shadow: 0 0 0 4px #FEE4E2;
+}
+
 .field-hint {
   margin: 0;
   color: var(--color-gray-500);

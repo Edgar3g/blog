@@ -27,6 +27,7 @@ $resolvedTitle = (string) ($pageTitle ?? $siteName);
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/public.css">
     <script src="/assets/js/blog.js" defer></script>
+    <script src="/assets/js/form-validation.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content"><?= $this->e($this->t('nav.skip_to_content')) ?></a>

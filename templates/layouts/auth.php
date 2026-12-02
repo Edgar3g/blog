@@ -16,6 +16,7 @@ $showRibbons = (bool) ($settings['showRibbons'] ?? true);
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/admin.css">
     <script src="/assets/js/admin.js" defer></script>
+    <script src="/assets/js/form-validation.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content"><?= $this->e($this->t('nav.skip_to_content')) ?></a>

@@ -82,6 +82,8 @@ $isEnabled = !empty($registrationEnabled);
                     type="password"
                     minlength="8"
                     autocomplete="new-password"
+                    data-match="password"
+                    data-match-message="<?= $this->e($this->t('auth.error_password_mismatch')) ?>"
                     placeholder="<?= $this->e($this->t('auth.password_placeholder')) ?>"
                     required
                 >
