@@ -65,12 +65,12 @@ INSERT INTO users (role_id, name, email, password_hash, avatar_path, bio, is_act
 SELECT r.id, v.name, v.email, crypt(v.plain_password, gen_salt('bf', 10)), v.avatar_path, v.bio, TRUE
 FROM (
     VALUES
-        ('admin', 'Olivia Rhye', 'admin@nossoblog.test', 'Admin@2026!', '/assets/img/avatars/avatar-01.svg', 'Lead Editor and Design Systems Director at Nosso Blog.'),
-        ('editor', 'Phoenix Baker', 'editor@nossoblog.test', 'Editor@2026!', '/assets/img/avatars/avatar-02.svg', 'Managing Editor overseeing product strategy and editorial quality.'),
-        ('author', 'Lana Steiner', 'lana@nossoblog.test', 'Author@2026!', '/assets/img/avatars/avatar-03.svg', 'Principal Backend Engineer focusing on APIs, PHP, and PostgreSQL.'),
-        ('author', 'Alec Whitten', 'alec@nossoblog.test', 'Author@2026!', '/assets/img/avatars/avatar-04.svg', 'Engineering Manager writing about leadership and team culture.'),
-        ('author', 'Demi Wilkinson', 'demi@nossoblog.test', 'Author@2026!', '/assets/img/avatars/avatar-05.svg', 'Senior Product Manager exploring mental models and discovery.'),
-        ('reader', 'Drew Cano', 'reader@nossoblog.test', 'Reader@2026!', '/assets/img/avatars/avatar-01.svg', 'Community reader and design enthusiast.')
+        ('admin', 'Kiala Domingos', 'admin@nossoblog.test', 'Admin@2026!', '/assets/img/avatars/avatar-01.svg', 'Lead Editor and Design Systems Director at Nosso Blog.'),
+        ('editor', 'Nádia Tchissingui', 'editor@nossoblog.test', 'Editor@2026!', '/assets/img/avatars/avatar-02.svg', 'Managing Editor overseeing product strategy and editorial quality.'),
+        ('author', 'Kiluanji Mbemba', 'kiluanji@nossoblog.test', 'Author@2026!', '/assets/img/avatars/avatar-03.svg', 'Principal Backend Engineer focusing on APIs, PHP, and PostgreSQL.'),
+        ('author', 'Weza Sebastião', 'weza@nossoblog.test', 'Author@2026!', '/assets/img/avatars/avatar-04.svg', 'Engineering Manager writing about leadership and team culture.'),
+        ('author', 'Delfim Cassule', 'delfim@nossoblog.test', 'Author@2026!', '/assets/img/avatars/avatar-05.svg', 'Senior Product Manager exploring mental models and discovery.'),
+        ('reader', 'Mankenda Neto', 'reader@nossoblog.test', 'Reader@2026!', '/assets/img/avatars/avatar-01.svg', 'Community reader and design enthusiast.')
 ) AS v(role_slug, name, email, plain_password, avatar_path, bio)
 JOIN roles r ON r.slug = v.role_slug
 ON CONFLICT (email) DO NOTHING;
@@ -125,7 +125,7 @@ FROM (
             '2026-01-19 09:00:00+00'::TIMESTAMPTZ
         ),
         (
-            'lana@nossoblog.test',
+            'kiluanji@nossoblog.test',
             'software-engineering',
             'building-your-api-stack',
             'Building your API Stack',
@@ -138,7 +138,7 @@ FROM (
             '2026-01-18 09:00:00+00'::TIMESTAMPTZ
         ),
         (
-            'alec@nossoblog.test',
+            'weza@nossoblog.test',
             'management',
             'bill-walsh-leadership-lessons',
             'Bill Walsh leadership lessons',
@@ -151,7 +151,7 @@ FROM (
             '2026-01-17 09:00:00+00'::TIMESTAMPTZ
         ),
         (
-            'demi@nossoblog.test',
+            'delfim@nossoblog.test',
             'product',
             'pm-mental-models',
             'PM mental models',
@@ -190,7 +190,7 @@ FROM (
             '2026-01-14 09:00:00+00'::TIMESTAMPTZ
         ),
         (
-            'lana@nossoblog.test',
+            'kiluanji@nossoblog.test',
             'software-engineering',
             'our-top-10-javascript-frameworks-to-use',
             'Our top 10 Javascript frameworks to use',
@@ -216,7 +216,7 @@ FROM (
             '2026-01-12 09:00:00+00'::TIMESTAMPTZ
         ),
         (
-            'demi@nossoblog.test',
+            'delfim@nossoblog.test',
             'design',
             'design-systems-at-scale',
             'Design systems at scale',
@@ -229,7 +229,7 @@ FROM (
             '2026-01-11 09:00:00+00'::TIMESTAMPTZ
         ),
         (
-            'lana@nossoblog.test',
+            'kiluanji@nossoblog.test',
             'software-engineering',
             'clean-architecture-in-pure-php',
             'Clean architecture in pure PHP',
@@ -242,7 +242,7 @@ FROM (
             '2026-01-10 09:00:00+00'::TIMESTAMPTZ
         ),
         (
-            'alec@nossoblog.test',
+            'weza@nossoblog.test',
             'customer-success',
             'measuring-customer-retention-metrics',
             'Measuring customer retention metrics',
@@ -255,7 +255,7 @@ FROM (
             '2026-01-09 09:00:00+00'::TIMESTAMPTZ
         ),
         (
-            'lana@nossoblog.test',
+            'kiluanji@nossoblog.test',
             'software-engineering',
             'postgresql-indexing-deep-dive',
             'PostgreSQL indexing deep dive',
@@ -320,11 +320,11 @@ INSERT INTO comments (post_id, user_id, author_name, author_email, body, status)
 SELECT p.id, u.id, v.author_name, v.author_email, v.body, v.status
 FROM (
     VALUES
-        ('ux-review-presentations', 'reader@nossoblog.test', 'Drew Cano', 'reader@nossoblog.test', 'Structuring the review around the decision needed made our last sprint critique twice as productive.', 'approved'),
-        ('ux-review-presentations', NULL, 'Maya Lin', 'maya@example.test', 'Great reminder to frame constraints before diving into Figma frames.', 'approved'),
-        ('building-your-api-stack', 'reader@nossoblog.test', 'Drew Cano', 'reader@nossoblog.test', 'Separating transport validation from domain logic has saved us so much refactoring time.', 'approved'),
-        ('clean-architecture-in-pure-php', NULL, 'Tiago Silva', 'tiago@example.test', 'Pure PHP 8.6 with readonly entities and PDO repositories is refreshing and easy to reason about.', 'approved'),
-        ('migrating-to-linear-101', NULL, 'Claire Moreau', 'claire@example.test', 'Looking forward to a follow-up post on automating triage rules.', 'pending')
+        ('ux-review-presentations', 'reader@nossoblog.test', 'Mankenda Neto', 'reader@nossoblog.test', 'Structuring the review around the decision needed made our last sprint critique twice as productive.', 'approved'),
+        ('ux-review-presentations', NULL, 'Sónia Kiala', 'sonia@example.test', 'Great reminder to frame constraints before diving into Figma frames.', 'approved'),
+        ('building-your-api-stack', 'reader@nossoblog.test', 'Mankenda Neto', 'reader@nossoblog.test', 'Separating transport validation from domain logic has saved us so much refactoring time.', 'approved'),
+        ('clean-architecture-in-pure-php', NULL, 'Bento Kangamba', 'bento@example.test', 'Pure PHP 8.6 with readonly entities and PDO repositories is refreshing and easy to reason about.', 'approved'),
+        ('migrating-to-linear-101', NULL, 'Lúcia Ngola', 'lucia@example.test', 'Looking forward to a follow-up post on automating triage rules.', 'pending')
 ) AS v(post_slug, user_email, author_name, author_email, body, status)
 JOIN posts p ON p.slug = v.post_slug
 LEFT JOIN users u ON u.email = v.user_email

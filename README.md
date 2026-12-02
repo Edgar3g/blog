@@ -127,7 +127,7 @@ Este comando irá:
 | :--- | :--- | :--- |
 | Administrador | `admin@nossoblog.test` | `Admin@2026!` |
 | Editor | `editor@nossoblog.test` | `Editor@2026!` |
-| Autor | `lana@nossoblog.test` | `Author@2026!` |
+| Autor | `kiluanji@nossoblog.test` | `Author@2026!` |
 | Leitor | `reader@nossoblog.test` | `Reader@2026!` |
 
 ### Parar os Contentores
